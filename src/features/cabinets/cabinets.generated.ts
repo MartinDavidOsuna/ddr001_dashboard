@@ -1,4 +1,4 @@
-// Generated from ddr001_api 0cc92e28663535b829817abf9f07b387d261e47f.
+// Generated from ddr001_api 437163365463934c0dfcefe85859c658980ad3e4.
 export type CabinetAdminRow = {
   missingUnits: number;
   cabinetId: string;
