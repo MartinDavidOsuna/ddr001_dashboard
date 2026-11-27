@@ -29,6 +29,26 @@ describe("Dossier adapters preserve frozen information", () => {
       "Medidor electromagnético",
     );
   });
+  it("keeps additional evidence in its own group without historical relations", () => {
+    const additional = {
+      ...dossier.photos[0]!,
+      photoId: "833497e0-1b77-4f91-99b2-098973858345",
+      context: "additional",
+      relations: [],
+      metadata: {
+        ...dossier.photos[0]!.metadata,
+        comment: "Comentario ficticio",
+      },
+    };
+    const before = JSON.stringify(dossier);
+    expect(
+      photoGroups([...dossier.photos, additional]).find(
+        (g) => g.context === "additional",
+      )?.items,
+    ).toEqual([additional]);
+    expect(photoRelations(additional, dossier)).toEqual([]);
+    expect(JSON.stringify(dossier)).toBe(before);
+  });
   it("links pendings directly to the appropriate section", () => {
     expect(subjectAnchor("CI003", dossier)).toBe("#question-CI003");
     expect(subjectAnchor("A3.r1.u1", dossier)).toBe("#piece-A3.r1.u1");

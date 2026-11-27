@@ -107,6 +107,9 @@ onBeforeUnmount(() => {
       {{ date(photo.receivedAt) }}<br>Actor:
       {{ photo.actor.name || photo.actor.id }}
     </p>
+    <p v-if="photo.context === 'additional' && photo.metadata.comment">
+      {{ photo.metadata.comment }}
+    </p>
     <details>
       <summary>GPS de fotografía</summary>
       <p>

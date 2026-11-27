@@ -35,6 +35,18 @@ const props = () => ({
   ],
 });
 describe("Lazy administrative photographs", () => {
+  it("displays an optional additional comment as text", async () => {
+    const p = props();
+    p.photo = {
+      ...p.photo,
+      context: "additional",
+      metadata: { ...p.photo.metadata, comment: "<b>Ficticio</b>" },
+    };
+    const w = mount(CabinetPhoto, { props: p });
+    expect(w.text()).toContain("<b>Ficticio</b>");
+    expect(w.find("b").exists()).toBe(false);
+    w.unmount();
+  });
   it("ignores an obsolete thumbnail after rapid photo changes", async () => {
     let oldResolve!: (blob: Blob) => void;
     vi.mocked(cabinetsApi.photo).mockReturnValueOnce(

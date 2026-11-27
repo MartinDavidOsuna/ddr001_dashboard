@@ -8,6 +8,7 @@ export const statuses = [
   "registered",
   "incomplete",
   "validated",
+  "installed_incomplete",
   "installed",
   "deliverable",
 ] as const;
@@ -29,6 +30,7 @@ export const labels: Record<string, string> = {
   incomplete: "Incompleto",
   validated: "Validado",
   installed: "Instalado",
+  installed_incomplete: "Instalado con piezas pendientes",
   deliverable: "Hidrante entregable",
   captured: "Capturada",
   pending: "Pendiente",
@@ -59,6 +61,7 @@ export const labels: Record<string, string> = {
   not_verified: "Desconocida / sin verificar",
   not_found: "No encontrada",
   registration: "Registro",
+  additional: "Fotografías adicionales",
   registration_close: "Cierre de registro",
   parts: "Piezas",
   register: "Registro inicial",

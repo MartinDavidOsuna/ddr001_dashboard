@@ -37,6 +37,7 @@
           "registered",
           "incomplete",
           "validated",
+          "installed_incomplete",
           "installed",
           "deliverable"
         ]
@@ -383,6 +384,7 @@
           "registered",
           "incomplete",
           "validated",
+          "installed_incomplete",
           "installed",
           "deliverable"
         ]
@@ -1153,6 +1155,7 @@
           "registered",
           "incomplete",
           "validated",
+          "installed_incomplete",
           "installed",
           "deliverable"
         ]
@@ -1666,6 +1669,9 @@
       "metadata": {
         "type": "object",
         "properties": {
+          "comment": {
+            "type": "string"
+          },
           "capturedAt": {
             "type": "string",
             "format": "date-time",
@@ -1780,6 +1786,9 @@
       "validated": {
         "type": "integer"
       },
+      "installed_incomplete": {
+        "type": "integer"
+      },
       "installed": {
         "type": "integer"
       },
@@ -1888,6 +1897,7 @@
       "registered",
       "incomplete",
       "validated",
+      "installed_incomplete",
       "installed",
       "deliverable",
       "standard",
@@ -2043,6 +2053,9 @@
             "validated": {
               "type": "integer"
             },
+            "installed_incomplete": {
+              "type": "integer"
+            },
             "installed": {
               "type": "integer"
             },
@@ -2086,6 +2099,7 @@
             "registered",
             "incomplete",
             "validated",
+            "installed_incomplete",
             "installed",
             "deliverable",
             "standard",
@@ -2161,6 +2175,9 @@
             "validated": {
               "type": "integer"
             },
+            "installed_incomplete": {
+              "type": "integer"
+            },
             "installed": {
               "type": "integer"
             },
@@ -2195,6 +2212,7 @@
             "registered",
             "incomplete",
             "validated",
+            "installed_incomplete",
             "installed",
             "deliverable",
             "standard",
@@ -2401,6 +2419,7 @@
               "registered",
               "incomplete",
               "validated",
+              "installed_incomplete",
               "installed",
               "deliverable"
             ]

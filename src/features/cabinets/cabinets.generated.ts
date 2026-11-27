@@ -1,4 +1,4 @@
-// Generated from ddr001_api 46cdd3b552c445879277d2e022a382f3b11d1411.
+// Generated from ddr001_api 0cc92e28663535b829817abf9f07b387d261e47f.
 export type CabinetAdminRow = {
   missingUnits: number;
   cabinetId: string;
@@ -12,6 +12,7 @@ export type CabinetAdminRow = {
     | "registered"
     | "incomplete"
     | "validated"
+    | "installed_incomplete"
     | "installed"
     | "deliverable";
   version: number;
@@ -87,6 +88,7 @@ export type CabinetAdminHistory = {
     | "registered"
     | "incomplete"
     | "validated"
+    | "installed_incomplete"
     | "installed"
     | "deliverable";
   approvalInvalidated: boolean;
@@ -228,6 +230,7 @@ export type CabinetSnapshot = {
     | "registered"
     | "incomplete"
     | "validated"
+    | "installed_incomplete"
     | "installed"
     | "deliverable";
   registrationEvidence: Array<CabinetEvidence>;
@@ -338,6 +341,7 @@ export type CabinetAdminPhoto = {
   receivedAt: string | null;
   actor: { id: string; name: string | null };
   metadata: {
+    comment?: string;
     capturedAt: string | null;
     latitude: number | null;
     longitude: number | null;
@@ -365,6 +369,7 @@ export type CabinetAdminSummary = {
   registered: number;
   incomplete: number;
   validated: number;
+  installed_incomplete: number;
   installed: number;
   deliverable: number;
   standard: number;
@@ -422,6 +427,7 @@ export type CabinetAdminMetrics = {
     registered: number;
     incomplete: number;
     validated: number;
+    installed_incomplete: number;
     installed: number;
     deliverable: number;
     standard: number;
@@ -443,6 +449,7 @@ export type CabinetAdminMetrics = {
     registered: number;
     incomplete: number;
     validated: number;
+    installed_incomplete: number;
     installed: number;
     deliverable: number;
     standard: number;
@@ -496,6 +503,7 @@ export type CabinetAdminDossier = {
       | "registered"
       | "incomplete"
       | "validated"
+      | "installed_incomplete"
       | "installed"
       | "deliverable";
     version: number;
