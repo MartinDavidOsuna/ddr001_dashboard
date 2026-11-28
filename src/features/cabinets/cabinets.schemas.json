@@ -425,6 +425,9 @@
         "$ref": "#/components/schemas/CabinetPartsSave"
       },
       {
+        "$ref": "#/components/schemas/CabinetComponentSerialsSave"
+      },
+      {
         "$ref": "#/components/schemas/CabinetPartsValidate"
       },
       {
@@ -446,6 +449,7 @@
         "register": "#/components/schemas/CabinetRegister",
         "registration_close": "#/components/schemas/CabinetRegistrationClose",
         "parts_save": "#/components/schemas/CabinetPartsSave",
+        "component_serials_save": "#/components/schemas/CabinetComponentSerialsSave",
         "parts_validate": "#/components/schemas/CabinetPartsValidate",
         "installation_save": "#/components/schemas/CabinetInstallationSave",
         "installation_close": "#/components/schemas/CabinetInstallationClose",
@@ -653,8 +657,7 @@
       "serial": {
         "type": "string",
         "nullable": true,
-        "minLength": 1,
-        "maxLength": 180
+        "description": "Existing nonoptional series retain their original validation; optional component series preserve their exact value."
       },
       "serialException": {
         "type": "string",
@@ -680,6 +683,100 @@
         },
         "minItems": 0,
         "maxItems": 100
+      }
+    }
+  },
+  "CabinetComponentSerialsSave": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "operationId",
+      "expectedVersion",
+      "capturedAt",
+      "type",
+      "series"
+    ],
+    "properties": {
+      "operationId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "expectedVersion": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "capturedAt": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "component_serials_save"
+        ]
+      },
+      "series": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "serial"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "serial": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        }
+      },
+      "controllerCodesIncluded": {
+        "type": "boolean",
+        "description": "Internal transmission marker; never contains credentials."
+      },
+      "controllerEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "writeOnly": true,
+        "description": "AES-256-GCM authenticated payload with RSA-OAEP-SHA256 wrapped key. Pinned server public key; bound to actor, cabinet, operation and full public command. HTTP supported; plaintext credentials forbidden. Signed receipt required before client confirmation.",
+        "required": [
+          "v",
+          "keyId",
+          "wrappedKey",
+          "nonce",
+          "ciphertext"
+        ],
+        "properties": {
+          "v": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "keyId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "wrappedKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nonce": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ciphertext": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     }
   },

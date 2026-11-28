@@ -61,6 +61,7 @@ export const labels: Record<string, string> = {
   not_verified: "Desconocida / sin verificar",
   not_found: "No encontrada",
   registration: "Registro",
+  component_serials_save: "Guardar series opcionales",
   additional: "Fotografías adicionales",
   registration_close: "Cierre de registro",
   parts: "Piezas",
